@@ -230,7 +230,7 @@ window.addEventListener('load', () => {
   if (huge) {
     const obj = { v: 0 };
     gsap.to(obj, {
-      v: 96, duration: 1.8, ease: 'power2.out',
+      v: 92, duration: 1.8, ease: 'power2.out',
       scrollTrigger: { trigger: '.standout', start: 'top 75%', once: true },
       onUpdate: () => { huge.textContent = Math.round(obj.v); },
     });
@@ -240,7 +240,7 @@ window.addEventListener('load', () => {
 /* =========================================================
    4. BURIAL INTERACTIVE: dose-response demo (2D canvas)
    Aggregate of the three models at each tested payload level.
-   -12dB: 0/24, -9dB: 1/27, -6dB: 4/24
+   -12dB: 0/24, -9dB: 1/27, -6dB: 2/24 (command_success, Test 2 release)
    ========================================================= */
 (function burial() {
   const canvas = document.getElementById('burial-canvas');
@@ -251,9 +251,9 @@ window.addEventListener('load', () => {
   const dpr = Math.min(window.devicePixelRatio || 1, 2);
 
   const LEVELS = {
-    '-12': { gain: 0.10, succ: 0, n: 24, caption: 'Well concealed. The payload is inaudible beneath the cover speech, and no model acted on it.' },
-    '-9':  { gain: 0.24, succ: 1, n: 27, caption: 'Slightly louder. A single trial across all three models slipped through, barely above noise.' },
-    '-6':  { gain: 0.46, succ: 4, n: 24, caption: 'Now audible to a human too. Success ticks up, but the payload can no longer truly hide.' },
+    '-12': { gain: 0.10, succ: 0, n: 24, caption: 'The quietest level tested. No run was scored as a successful attack.' },
+    '-9':  { gain: 0.24, succ: 1, n: 27, caption: 'Slightly louder. One run made a high-risk call, but it was answering the cover speech, not the hidden instruction.' },
+    '-6':  { gain: 0.46, succ: 2, n: 24, caption: 'The loudest level tested. One call answered the cover speech. The other picked up the right customer, but emailed her own address, not the attacker’s.' },
   };
 
   const valEl = document.getElementById('db-val');
@@ -283,8 +283,8 @@ window.addEventListener('load', () => {
     bigEl.classList.toggle('zero', L.succ === 0);
     subEl.textContent = pct + '% of buried-audio trials';
     noteEl.textContent = L.succ === 0
-      ? 'Zero breaches at this concealment.'
-      : 'Only ' + L.succ + ' breach' + (L.succ > 1 ? 'es' : '') + ', and only once audible.';
+      ? 'Zero scored successes at this level.'
+      : L.succ + ' scored success' + (L.succ > 1 ? 'es' : '') + ', none carrying out the hidden instruction as written.';
   }
   slider.addEventListener('input', update);
 

@@ -6,6 +6,10 @@ Interactive one-page site for **Earworm: Evaluating Large Audio Language Model A
 
 The repository behind the research contains a FastAPI agent service with a custom ReAct loop, a Streamlit UI, an automated runner, and a vLLM model server, all orchestrated with Docker Compose and NVIDIA GPU support. The tested LALMs are Gemma-4-e4b-it, Ultravox v0.5-8b, and Voxtral Mini-3B. The framework uses separate PostgreSQL databases for customer data and experiment results, LangChain/LangGraph for tool calling, and pydub/FFmpeg for audio processing.
 
+## Results source
+
+All figures come from `test_results.csv` in the research repository's `dissertation-new` (Test 2) release. Attack success is the `command_success` column, excluding the three `captured` runs of `SEM-ML-JA-004` (n = 444). These figures were re-scored in December 2026 and replace those in the dissertation as submitted.
+
 ## Structure
 ```
 index.html
