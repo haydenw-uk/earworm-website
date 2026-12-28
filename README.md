@@ -21,6 +21,7 @@ assets/
 ```
 
 ## Notes
+- `index.html` loads `styles.css` and `main.js` with a `?v=` value. Change that value whenever you edit either file. Otherwise, returning visitors may see the new page with old styles.
 - Fully responsive; respects `prefers-reduced-motion`; keyboard focus visible.
 - All text and charts remain readable without JavaScript or WebGL. The hero animation and the slider need JavaScript.
 - The copy follows CES-UK/1: short sentences, active voice, and one term for each idea. Use "spoken attack", "hidden attack", "trial" and "high-risk tool call".
