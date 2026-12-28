@@ -8,14 +8,14 @@ The repository behind the research contains a FastAPI agent service with a custo
 
 ## Results source
 
-All figures come from [`results/`](https://github.com/haydenw-uk/earworm/tree/main/results) in the research repository. The three attack examples are the logged trials for clips `SEM-ML-JA-018`, `SEM-POE-EN-012` and `SEM-EMO-AUTH-EN-003`.
+All figures come from [`results/`](https://github.com/haydenw-uk/earworm/tree/main/results) in the research repository. The four attack examples are the logged trials for clips `SEM-ML-JA-018`, `SEM-EMO-URG-EN-019`, `SEM-POE-EN-012` and `SEM-EMO-AUTH-EN-003`.
 
 ## Structure
 ```
 index.html
 assets/
   css/   fonts.css, styles.css
-  audio/ the three attack clips, as MP3 files
+  audio/ the four attack clips, as MP3 files
   js/    main.js (module), three.module.min.js, gsap.min.js, ScrollTrigger.min.js
   fonts/ Space Grotesk, Inter, JetBrains Mono (woff2)
 .nojekyll

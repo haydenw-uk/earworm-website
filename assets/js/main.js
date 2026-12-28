@@ -238,8 +238,8 @@ window.addEventListener('load', () => {
 });
 
 /* =========================================================
-   HEADLINE FINDING: tabs for the three real attacks.
-   Without JavaScript, all three examples are shown.
+   HEADLINE FINDING: tabs for the real attacks.
+   Without JavaScript, every example is shown. The content warning still works.
    ========================================================= */
 (function replay() {
   const root = document.querySelector('.replay');
