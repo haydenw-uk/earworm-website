@@ -465,11 +465,6 @@ input[type=range]::-moz-range-thumb { width: 22px; height: 22px; border-radius: 
 .defence p { font-size: clamp(1.1rem,2.4vw,1.5rem); font-family: var(--display); font-weight: 400; line-height: 1.4; letter-spacing: -0.01em; max-width: 42ch; }
 .defence p b { color: var(--signal); font-weight: 500; }
 
-.method { margin-top: 1.2rem; border: 1px solid var(--line); border-radius: 18px; padding: clamp(1.8rem,4vw,2.6rem); }
-.method ul { list-style: none; margin: 1.2rem 0 0; padding: 0; display: grid; gap: 0.9rem; }
-.method li { color: var(--muted); font-size: 0.94rem; max-width: 78ch; }
-.method li b { color: var(--text); font-weight: 600; }
-
 /* ============================================================
    ETHICS strip
    ============================================================ */
