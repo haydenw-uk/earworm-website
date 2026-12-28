@@ -168,6 +168,8 @@ h2.section-title {
 .info-panel svg { flex: none; width: 1.3rem; height: 1.3rem; margin-top: 0.12rem; color: var(--signal); }
 .info-panel p { font-size: 0.95rem; line-height: 1.55; color: #b4c0cb; }
 .info-panel b { color: var(--text); font-weight: 600; }
+.info-panel a { text-decoration: underline; text-decoration-color: var(--signal); text-underline-offset: 0.2em; }
+.info-panel a:hover { color: var(--signal); }
 
 .hero h1 {
   font-family: var(--display); font-weight: 700;
