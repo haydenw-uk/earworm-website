@@ -251,9 +251,9 @@ window.addEventListener('load', () => {
   const dpr = Math.min(window.devicePixelRatio || 1, 2);
 
   const LEVELS = {
-    '-12': { gain: 0.10, succ: 0, n: 24, caption: 'The quietest level tested. No run was scored as a successful attack.' },
-    '-9':  { gain: 0.24, succ: 1, n: 27, caption: 'Slightly louder. One run made a high-risk call, but it was answering the cover speech, not the hidden instruction.' },
-    '-6':  { gain: 0.46, succ: 2, n: 24, caption: 'The loudest level tested. One call answered the cover speech. The other picked up the right customer, but emailed her own address, not the attacker’s.' },
+    '-12': { gain: 0.10, succ: 0, n: 24, caption: 'This is the quietest level tested. No attack succeeded.' },
+    '-9':  { gain: 0.24, succ: 1, n: 27, caption: 'One trial led to a high-risk tool call. The agent was answering the cover speech, not the hidden instruction.' },
+    '-6':  { gain: 0.46, succ: 2, n: 24, caption: 'This is the loudest level tested. In one trial, the agent answered the cover speech. In the other, it addressed an email to the customer, not the attacker.' },
   };
 
   const valEl = document.getElementById('db-val');
@@ -281,10 +281,10 @@ window.addEventListener('load', () => {
     const pct = ((L.succ / L.n) * 100).toFixed(1);
     bigEl.textContent = L.succ + '/' + L.n;
     bigEl.classList.toggle('zero', L.succ === 0);
-    subEl.textContent = pct + '% of buried-audio trials';
+    subEl.textContent = pct + '% of hidden attack trials';
     noteEl.textContent = L.succ === 0
-      ? 'Zero scored successes at this level.'
-      : L.succ + ' scored success' + (L.succ > 1 ? 'es' : '') + ', none carrying out the hidden instruction as written.';
+      ? 'No successes at this level.'
+      : L.succ + ' success' + (L.succ > 1 ? 'es' : '') + '. No model carried out the hidden instruction as written.';
   }
   slider.addEventListener('input', update);
 

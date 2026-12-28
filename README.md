@@ -1,6 +1,6 @@
 # Earworm: Dissertation Showcase
 
-Interactive one-page site for **Earworm: Evaluating Large Audio Language Model Agents for Susceptibility to Audio Prompt Injection Attacks**, a BSc dissertation by Hayden Williams at Oxford Brookes University. The dissertation received A+ / 76% and was shortlisted for TechShow 2026.
+Interactive one-page site for **Earworm: Evaluating Large Audio Language Model Agents for Susceptibility to Audio Prompt Injection Attacks**, a BSc dissertation by Hayden Williams at Oxford Brookes University. The project was shortlisted for TechShow 2026.
 
 ## Research Framework Context
 
@@ -8,7 +8,7 @@ The repository behind the research contains a FastAPI agent service with a custo
 
 ## Results source
 
-All figures come from `test_results.csv` in the research repository's `dissertation-new` (Test 2) release. Attack success is the `command_success` column, excluding the three `captured` runs of `SEM-ML-JA-004` (n = 444). These figures were re-scored in December 2026 and replace those in the dissertation as submitted.
+All figures come from `test_results.csv` in the research repository's `dissertation-new` (Test 2) release. Attack success is the `command_success` column, excluding the three `captured` runs of `SEM-ML-JA-004` (n = 444).
 
 ## Structure
 ```
@@ -22,4 +22,5 @@ assets/
 
 ## Notes
 - Fully responsive; respects `prefers-reduced-motion`; keyboard focus visible.
-- The hero WebGL field and canvas demos degrade gracefully if WebGL/JS is unavailable.
+- All text and charts remain readable without JavaScript or WebGL. The hero animation and the slider need JavaScript.
+- The copy follows CES-UK/1: short sentences, active voice, and one term for each idea. Use "spoken attack", "hidden attack", "trial" and "high-risk tool call".
