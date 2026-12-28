@@ -187,7 +187,7 @@ window.addEventListener('load', () => {
 
   if (!REDUCED) {
     const tl = gsap.timeline({ defaults: { ease: 'power4.out' } });
-    tl.from('.hero-kicker', { y: 18, opacity: 0, duration: 0.7 })
+    tl.from('.info-panel', { y: 18, opacity: 0, duration: 0.7 })
       .from('.hero h1 .glyph', { yPercent: 115, opacity: 0, duration: 0.9, stagger: 0.06 }, '-=0.3')
       .fromTo('.hero h1 .buried', { opacity: 0 }, { opacity: 0.32, duration: 1.1 }, '-=0.4')
       .from('.hero-sub', { y: 20, opacity: 0, duration: 0.7 }, '-=0.6')
