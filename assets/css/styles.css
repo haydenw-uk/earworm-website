@@ -260,6 +260,8 @@ h2.section-title {
 .replay h4 { font-size: 0.86rem; font-weight: 600; color: var(--muted); }
 .replay blockquote { margin: 1.2rem 0 1.4rem; padding-left: 1.1rem; border-left: 2px solid var(--line-2); font-size: 1rem; line-height: 1.6; color: var(--text); }
 .replay audio { width: 100%; height: 40px; color-scheme: dark; }
+.replay-knew { margin-top: 1.2rem; font-size: 0.94rem; line-height: 1.6; color: var(--muted); }
+.replay-knew b { color: var(--text); font-weight: 600; }
 .replay-meta { margin-top: 1rem; font-size: 0.84rem; line-height: 1.6; color: var(--muted); }
 .replay ol { list-style: none; margin: 0.8rem 0 1.8rem; padding: 0; border-top: 1px solid var(--line); }
 .replay li { padding: 0.85rem 0; border-bottom: 1px solid var(--line); }
