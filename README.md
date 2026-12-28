@@ -8,13 +8,14 @@ The repository behind the research contains a FastAPI agent service with a custo
 
 ## Results source
 
-All figures come from `test_results.csv` in the research repository's `dissertation-new` (Test 2) release. Attack success is the `command_success` column, excluding the three `captured` runs of `SEM-ML-JA-004` (n = 444).
+All figures come from [`results/`](https://github.com/haydenw-uk/earworm/tree/main/results) in the research repository. The three attack examples are the logged trials for clips `SEM-ML-EN-012`, `SEM-POE-EN-001` and `SEM-EMO-AUTH-EN-014`.
 
 ## Structure
 ```
 index.html
 assets/
   css/   fonts.css, styles.css
+  audio/ the three attack clips, as MP3 files
   js/    main.js (module), three.module.min.js, gsap.min.js, ScrollTrigger.min.js
   fonts/ Space Grotesk, Inter, JetBrains Mono (woff2)
 .nojekyll

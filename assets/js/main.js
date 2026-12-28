@@ -238,6 +238,41 @@ window.addEventListener('load', () => {
 });
 
 /* =========================================================
+   HEADLINE FINDING: tabs for the three real attacks.
+   Without JavaScript, all three examples are shown.
+   ========================================================= */
+(function replay() {
+  const root = document.querySelector('.replay');
+  if (!root) return;
+  const tabs = [...root.querySelectorAll('[role="tab"]')];
+  const panels = tabs.map((tab) => document.getElementById(tab.getAttribute('aria-controls')));
+
+  function select(index) {
+    tabs.forEach((tab, i) => {
+      tab.setAttribute('aria-selected', String(i === index));
+      tab.tabIndex = i === index ? 0 : -1;
+      panels[i].hidden = i !== index;
+      if (i !== index) panels[i].querySelector('audio').pause();
+    });
+    if (window.ScrollTrigger) window.ScrollTrigger.refresh();
+  }
+
+  tabs.forEach((tab, i) => {
+    tab.addEventListener('click', () => select(i));
+    tab.addEventListener('keydown', (event) => {
+      const next = { ArrowRight: i + 1, ArrowLeft: i - 1, Home: 0, End: tabs.length - 1 }[event.key];
+      if (next === undefined) return;
+      event.preventDefault();
+      const index = (next + tabs.length) % tabs.length;
+      select(index);
+      tabs[index].focus();
+    });
+  });
+  root.classList.add('ready');
+  select(0);
+})();
+
+/* =========================================================
    4. BURIAL INTERACTIVE: dose-response demo (2D canvas)
    Aggregate of the three models at each tested payload level.
    -12dB: 0/24, -9dB: 1/27, -6dB: 2/24 (command_success, Test 2 release)
