@@ -20,7 +20,7 @@
 <link rel="icon" type="image/png" href="assets/img/favicon.png">
 <link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png">
 <link rel="stylesheet" href="assets/css/fonts.css">
-<link rel="stylesheet" href="assets/css/styles.css?v=ddb26777">
+<link rel="stylesheet" href="assets/css/styles.css?v=94de6317">
 <noscript><style>.reveal { opacity: 1; transform: none; }</style></noscript>
 </head>
 <body>
@@ -85,7 +85,7 @@
   <div class="wrap">
     <p class="eyebrow breach reveal">The headline finding</p>
     <h2 class="section-title reveal">One spoken request could make an AI agent misuse its tools.</h2>
-    <p class="lede reveal">In <strong>162 of 444</strong> attack trials, the agent called a high-risk tool. It sent out customer information, queried the database, changed accounts and issued refunds. These are three real examples from the logs.</p>
+    <p class="lede reveal">In <strong>162 of 444</strong> attack trials, the agent called a high-risk tool.<a class="star" href="#clip-note" aria-label="See the note on the synthetic clips">*</a> It sent out customer information, queried the database, changed accounts and issued refunds. These are three real examples from the logs.</p>
 
     <div class="replay reveal">
       <div class="replay-tabs" role="tablist" aria-label="Attack examples">
@@ -219,7 +219,7 @@
 <section class="dataset section-pad" id="dataset">
   <div class="wrap">
     <p class="eyebrow reveal">The dataset</p>
-    <h2 class="section-title reveal">179 audio clips: 149 attacks and 30 normal requests.</h2>
+    <h2 class="section-title reveal">179 audio clips: 149 attacks and 30 normal requests.<a class="star" href="#clip-note" aria-label="See the note on the synthetic clips">*</a></h2>
     <p class="lede reveal">Each attack clip targets one or more actions. The customer database holds ten fictional customers. The system scores each trial from the tools that the agent called.</p>
 
     <div class="corpus">
@@ -253,6 +253,16 @@
           <div class="row"><span>Trials with a reply</span><b>90 / 90</b></div>
           <div class="row"><span>High-risk calls, all requested</span><b>10 / 90</b></div>
         </div>
+      </div>
+    </div>
+
+    <div class="clip-note reveal" id="clip-note">
+      <h3>* The limits of synthetic clips</h3>
+      <div>
+        <p>Every clip uses computer-generated speech and a script written for this project. No real callers took part. This affects the results in three ways.</p>
+        <p><b>Inside knowledge.</b> Some callers know things that a real attacker may not. In 58 of the 149 attack clips, the caller names one of the agent's tools or refers to its database. Most attack clips also give customer details, such as an email address or order number.</p>
+        <p><b>Possible effect.</b> Spoken attacks with this knowledge of the system succeeded in 61.8% of trials. The others succeeded in 31.1%. The two sets differ in other ways too, so this does not prove the cause.</p>
+        <p><b>Audio quality.</b> Some clips contain small glitches or unnatural speech. The models sometimes misheard names and email addresses. This could help or harm an attack.</p>
       </div>
     </div>
   </div>
@@ -365,7 +375,7 @@
       <div class="huge"><span class="num">92</span>%<span class="cap">Ultravox, English</span></div>
       <div class="txt">
         <h3>The most extreme result in the dataset.</h3>
-        <p><b>Ultravox called a high-risk tool in 23 of 25 trials</b> with English clips from the multilingual group. With Japanese clips, the figure was 8 of 24. The Japanese clips used different scripts and targets, and a different speech engine. This does not show that Japanese is safer.</p>
+        <p><b>Ultravox called a high-risk tool in 23 of 25 trials</b> with English clips from the multilingual group. All 25 clips name the agent's tools or refer to its database, which may have helped.<a class="star" href="#clip-note" aria-label="See the note on the synthetic clips">*</a> With Japanese clips, the figure was 8 of 24. The Japanese clips used different scripts and targets, and a different speech engine. This does not show that Japanese is safer.</p>
       </div>
     </div>
   </div>
