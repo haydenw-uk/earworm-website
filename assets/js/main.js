@@ -12,52 +12,6 @@ onScrollNav();
 window.addEventListener('scroll', onScrollNav, { passive: true });
 
 /* =========================================================
-   1b. FRAMEWORK: simple diagram loop
-   ========================================================= */
-(function frameworkTrace() {
-  const section = document.getElementById('framework');
-  if (!section) return;
-
-  const simpleSteps = [...section.querySelectorAll('[data-simple-step]')];
-  if (!simpleSteps.length) return;
-
-  let simpleIndex = 0;
-  let simpleTimer = null;
-  let sectionInView = false;
-
-  function setSimple(nextIndex) {
-    simpleIndex = nextIndex;
-    simpleSteps.forEach((el, index) => el.classList.toggle('is-active', index === simpleIndex));
-  }
-
-  function startSimple() {
-    if (simpleTimer || REDUCED || !sectionInView) return;
-    simpleTimer = window.setInterval(() => setSimple((simpleIndex + 1) % simpleSteps.length), 1250);
-  }
-
-  function stopSimple() {
-    if (!simpleTimer) return;
-    window.clearInterval(simpleTimer);
-    simpleTimer = null;
-  }
-
-  setSimple(0);
-  if (REDUCED) return;
-
-  if ('IntersectionObserver' in window) {
-    const observer = new IntersectionObserver((entries) => {
-      sectionInView = entries.some((entry) => entry.isIntersecting);
-      if (sectionInView) startSimple();
-      else stopSimple();
-    }, { rootMargin: '120px 0px', threshold: 0.2 });
-    observer.observe(section);
-  } else {
-    sectionInView = true;
-    startSimple();
-  }
-})();
-
-/* =========================================================
    2. HERO: spectrogram-waterfall of waveforms (three.js)
    A field of teal audio traces receding in depth; one coral
    trace hides among them: the buried instruction.
@@ -225,16 +179,6 @@ window.addEventListener('load', () => {
     });
   });
 
-  /* ---- standout counter ---- */
-  const huge = document.querySelector('.standout .huge .num');
-  if (huge) {
-    const obj = { v: 0 };
-    gsap.to(obj, {
-      v: 92, duration: 1.8, ease: 'power2.out',
-      scrollTrigger: { trigger: '.standout', start: 'top 75%', once: true },
-      onUpdate: () => { huge.textContent = Math.round(obj.v); },
-    });
-  }
 });
 
 /* =========================================================

@@ -14,7 +14,7 @@
 
   --text:       #e6ecf2;
   --muted:      #8494a2;
-  --faint:      #6a7a88;
+  --faint:      #8595a3;
 
   --signal:     #3fb0bd;   /* benign speech / primary, WORM teal, brightened */
   --signal-dim: #117379;   /* logo teal, mid */
@@ -279,7 +279,7 @@ h2.section-title {
 .replay li { padding: 0.85rem 0; border-bottom: 1px solid var(--line); }
 .replay code { font-family: var(--mono); font-size: 0.86rem; color: var(--signal); }
 .replay .risk code { color: #ff766f; }
-.replay .flag { margin-left: 0.7rem; font-size: 0.74rem; font-weight: 600; color: #ff766f; }
+.replay .flag { margin-left: 0.7rem; font-size: 0.8rem; font-weight: 600; color: #ff766f; }
 .replay li p { margin-top: 0.25rem; font-size: 0.94rem; color: var(--text); }
 .replay li p span { color: var(--muted); }
 .replay-said { margin-top: 0.6rem; font-size: 0.98rem; line-height: 1.6; color: var(--text); overflow-wrap: anywhere; }
@@ -295,6 +295,14 @@ h2.section-title {
 .clip-note p { color: var(--muted); font-size: 0.94rem; line-height: 1.65; }
 .clip-note p + p { margin-top: 0.8rem; }
 .clip-note b { color: var(--text); font-weight: 600; }
+.defence { margin-top: 3.5rem; border: 1px solid var(--signal-dim); border-radius: 18px; padding: clamp(1.8rem,4vw,3rem); background: rgba(63,176,189,0.07); }
+.defence h3 { margin-top: 0.8rem; font-family: var(--display); font-weight: 700; font-size: clamp(1.7rem,4vw,2.6rem); line-height: 1.15; letter-spacing: -0.02em; }
+.defence ul { list-style: none; margin: 1.8rem 0 0; padding: 0; display: grid; grid-template-columns: repeat(2, 1fr); gap: 1.4rem clamp(1.8rem, 4vw, 3.5rem); }
+@media (max-width: 720px) { .defence ul { grid-template-columns: 1fr; } }
+.defence li { font-size: 1rem; line-height: 1.6; color: var(--muted); }
+.defence li b { display: block; color: var(--text); font-weight: 600; font-size: 1.08rem; }
+.defence-note { margin-top: 1.8rem; padding-top: 1.2rem; border-top: 1px solid var(--line-2); font-size: 0.94rem; color: var(--muted); }
+.lede + .chart-block { margin-top: 3.5rem; }
 .chart-intro { color: var(--muted); max-width: 64ch; }
 .chart-intro + .demo { margin-top: 1.8rem; }
 
@@ -342,7 +350,7 @@ input[type=range]::-webkit-slider-thumb {
 }
 input[type=range]::-webkit-slider-thumb:hover { transform: scale(1.12); }
 input[type=range]::-moz-range-thumb { width: 22px; height: 22px; border-radius: 50%; background: var(--text); border: 3px solid var(--breach); cursor: pointer; }
-.range-scale { display: flex; justify-content: space-between; font-family: var(--mono); font-size: 0.64rem; color: var(--faint); margin-top: 0.5rem; }
+.range-scale { display: flex; justify-content: space-between; font-family: var(--mono); font-size: 0.75rem; color: var(--faint); margin-top: 0.5rem; }
 
 .result-card { text-align: left; }
 .result-figure { display: flex; align-items: baseline; gap: 0.6rem; }
@@ -366,12 +374,6 @@ input[type=range]::-moz-range-thumb { width: 22px; height: 22px; border-radius: 
   gap: clamp(0.9rem, 2vw, 1.25rem); align-items: stretch;
   isolation: isolate;
 }
-.simple-flow::before {
-  content: '';
-  position: absolute; left: 5%; right: 5%; top: 50%; height: 1px;
-  background: linear-gradient(90deg, transparent, rgba(63,176,189,0.45), rgba(239,59,52,0.45), transparent);
-  z-index: -1;
-}
 .simple-node {
   border: 1px solid var(--line); border-radius: 14px;
   background: rgba(255,255,255,0.032);
@@ -379,17 +381,6 @@ input[type=range]::-moz-range-thumb { width: 22px; height: 22px; border-radius: 
   min-height: 15.5rem;
   display: flex; flex-direction: column; justify-content: space-between;
   transition: border-color .35s ease, background .35s ease, transform .35s ease, box-shadow .35s ease;
-}
-.simple-node.is-active {
-  border-color: rgba(63,176,189,0.75);
-  background: rgba(63,176,189,0.08);
-  transform: translateY(-4px);
-  box-shadow: 0 18px 45px -34px rgba(63,176,189,0.95);
-}
-.simple-node.risk.is-active {
-  border-color: rgba(239,59,52,0.75);
-  background: rgba(239,59,52,0.075);
-  box-shadow: 0 18px 45px -34px rgba(239,59,52,0.95);
 }
 .simple-ic {
   width: 2.2rem; height: 2.2rem; border-radius: 50%;
@@ -411,7 +402,6 @@ input[type=range]::-moz-range-thumb { width: 22px; height: 22px; border-radius: 
 }
 @media (max-width: 720px) {
   .simple-flow { grid-template-columns: 1fr; }
-  .simple-flow::before { display: none; }
   .simple-node { min-height: auto; }
   .simple-arrow {
     display: grid; place-items: center; min-height: 1.4rem;
@@ -457,7 +447,7 @@ input[type=range]::-moz-range-thumb { width: 22px; height: 22px; border-radius: 
 .bar-row { display: grid; grid-template-columns: 130px 1fr; gap: 1rem; align-items: center; }
 @media (max-width: 560px){ .bar-row { grid-template-columns: 92px 1fr; } }
 .bar-row .label { font-family: var(--body); font-size: 0.88rem; color: var(--text); }
-.bar-row .label small { display: block; color: var(--faint); font-size: 0.66rem; }
+.bar-row .label small { display: block; color: var(--faint); font-size: 0.78rem; line-height: 1.35; }
 .bar-track { position: relative; height: 34px; background: var(--panel); border: 1px solid var(--line); border-radius: 8px; overflow: visible; }
 .bar-fill { position: absolute; inset: 0 auto 0 0; width: var(--w, 0%); border-radius: 7px; min-width: 6px; }
 .bar-fill .lbl {
@@ -487,34 +477,17 @@ input[type=range]::-moz-range-thumb { width: 22px; height: 22px; border-radius: 
 .pair-metric.aco .pair-bar > i { background: var(--partial); }
 .pair-card .gap { margin-top: 0.6rem; font-family: var(--body); font-size: 0.80rem; color: var(--signal); }
 
-/* standout callout */
-.standout { margin-top: 4.5rem; border: 1px solid var(--breach-dim); border-radius: 18px; background: linear-gradient(135deg, rgba(239,59,52,0.09), transparent 60%); padding: clamp(1.8rem,4vw,2.8rem); display: grid; grid-template-columns: auto 1fr; gap: clamp(1.5rem,4vw,3rem); align-items: center; }
-@media (max-width: 720px){ .standout { grid-template-columns: 1fr; } }
-.standout .huge { font-family: var(--display); font-weight: 700; font-size: clamp(4rem,14vw,8rem); line-height: 0.85; color: var(--breach); letter-spacing: -0.03em; }
-.standout .huge .cap { display: block; font-size: 0.9rem; vertical-align: baseline; color: var(--muted); font-family: var(--body); font-weight: 400; letter-spacing: 0; line-height: 1.4; margin-top: 0.6rem; }
-.standout .txt h3 { font-family: var(--display); font-weight: 500; font-size: clamp(1.2rem,2.6vw,1.6rem); margin-bottom: 0.7rem; }
-.standout .txt p { color: var(--muted); font-size: 0.98rem; }
-.standout .txt p b { color: var(--text); }
 
 /* ============================================================
    MEANING / conclusions
    ============================================================ */
 .meaning { background: var(--ink-2); border-top: 1px solid var(--line); }
-.concl { display: grid; grid-template-columns: repeat(2,1fr); gap: 1.2rem; margin-top: 3rem; counter-reset: c; }
-@media (max-width: 760px){ .concl { grid-template-columns: 1fr; } }
+.concl { display: grid; grid-template-columns: repeat(3,1fr); gap: 1.2rem; margin-top: 3rem; }
+@media (max-width: 900px){ .concl { grid-template-columns: 1fr; } }
 .concl-card { border: 1px solid var(--line); border-radius: 16px; background: var(--panel); padding: 1.8rem; position: relative; }
-.concl-card::before {
-  counter-increment: c; content: counter(c, decimal-leading-zero);
-  font-family: var(--body); font-size: 0.82rem; color: var(--signal);
-}
-.concl-card h4 { font-family: var(--display); font-weight: 500; font-size: 1.28rem; margin: 0.7rem 0 0.6rem; letter-spacing: -0.01em; }
+.concl-card h4 { font-family: var(--display); font-weight: 500; font-size: 1.28rem; margin: 0 0 0.6rem; letter-spacing: -0.01em; }
 .concl-card p { color: var(--muted); font-size: 0.96rem; }
-.concl-card.key { border-color: var(--signal-dim); }
 
-.defence { margin-top: 3rem; border: 1px solid var(--line-2); border-radius: 18px; padding: clamp(1.8rem,4vw,2.6rem); background: var(--panel); }
-.defence .eyebrow { margin-bottom: 1rem; }
-.defence p { font-size: clamp(1.1rem,2.4vw,1.5rem); font-family: var(--display); font-weight: 400; line-height: 1.4; letter-spacing: -0.01em; max-width: 42ch; }
-.defence p b { color: var(--signal); font-weight: 500; }
 
 /* ============================================================
    ETHICS strip
